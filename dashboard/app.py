@@ -1,5 +1,12 @@
 
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Ensure the repository root is available for imports on Streamlit Cloud.
 
 import pandas as pd
 import plotly.express as px
@@ -17,7 +24,7 @@ INTELLIGENCE_FILE = ROOT / "data" / "processed" / "ticker_intelligence.csv"
 
 st.set_page_config(
     page_title="CWT Exchange Sentiment Agent",
-    page_icon="📈",
+    page_icon="Ã°Å¸â€œË†",
     layout="wide",
 )
 
@@ -243,7 +250,7 @@ else:
                     x="ticker",
                     y="sentiment_score",
                     color="direction",
-                    title=f"{exchange_name}: Direction by Ticker (Bullish → Neutral → Bearish)",
+                    title=f"{exchange_name}: Direction by Ticker (Bullish Ã¢â€ â€™ Neutral Ã¢â€ â€™ Bearish)",
                     labels={"sentiment_score": "Sentiment score (-1 to +1)", "ticker": "Ticker", "direction": "Direction"},
                     category_orders={"ticker": chart_data["ticker"].tolist()},
                 )
@@ -423,7 +430,7 @@ fig_eval = px.bar(
     y="mae",
     color="model",
     barmode="group",
-    title="Chronological Out-of-sample MAE by Asset — Lower is Better",
+    title="Chronological Out-of-sample MAE by Asset Ã¢â‚¬â€ Lower is Better",
 )
 
 st.plotly_chart(fig_eval, use_container_width=True)
@@ -461,7 +468,7 @@ if not ticker_intelligence.empty:
     selected_intel = ticker_intelligence[ticker_intelligence["ticker"] == selected_ticker]
     if not selected_intel.empty:
         item = selected_intel.iloc[0]
-        st.markdown(f"**{item['asset_name']} — {item['sentiment']} / {item['direction']}**")
+        st.markdown(f"**{item['asset_name']} Ã¢â‚¬â€ {item['sentiment']} / {item['direction']}**")
         intel_cols = st.columns(4)
         intel_cols[0].metric("Current Price", "N/A" if pd.isna(item["current_price"]) else f"{item['current_price']:,.3f}")
         intel_cols[1].metric("Social Mentions", int(item["social_mentions"]))
@@ -477,7 +484,7 @@ fig_price = px.line(
     asset_prices,
     x="timestamp_utc",
     y="close",
-    title=f"{selected_ticker} — Historical Adjusted Closing Price",
+    title=f"{selected_ticker} Ã¢â‚¬â€ Historical Adjusted Closing Price",
     labels={
         "timestamp_utc": "Date (UTC)",
         "close": "Adjusted Close",
