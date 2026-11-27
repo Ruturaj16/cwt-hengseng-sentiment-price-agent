@@ -1,0 +1,4 @@
+﻿model,mae_return,rmse_return,directional_accuracy,test_samples,oos_start_date,oos_end_date,validation_method
+Sentiment-aware Ridge,0.04482349539545691,0.055866457356294585,0.36666666666666664,30,2026-11-23,2026-11-25,Expanding-window chronological walk-forward; each test date is predicted using only earlier dates; evaluation is restricted to the observed 10-day sentiment collection window.
+Market-only Ridge,0.04117498012618604,0.05505208623787734,0.43333333333333335,30,2026-11-23,2026-11-25,Expanding-window chronological walk-forward; each test date is predicted using only earlier dates; evaluation is restricted to the observed 10-day sentiment collection window.
+Zero-return baseline,0.02972996369869739,0.04165824303683914,,30,2026-11-23,2026-11-25,Expanding-window chronological walk-forward; each test date is predicted using only earlier dates; evaluation is restricted to the observed 10-day sentiment collection window.

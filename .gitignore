@@ -1,0 +1,33 @@
+# Credentials and local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs and backups
+*.log
+*.backup
+*.bak
+
+# Do not publish raw user-generated social posts or raw news payloads.
+# Keep only the market snapshot required by the public Streamlit dashboard.
+data/raw/*
+!data/raw/market_prices.csv
+
+# Keep aggregated dashboard outputs in data/processed/ for the demo.
